@@ -104,6 +104,23 @@ Describe 'Supported repository entry points' {
             }
         }
     }
+
+    It 'starts every PowerShell compatibility launcher headless through conhost' {
+        $launchers = @(Get-ChildItem -LiteralPath (Join-Path $repositoryRoot 'tools') -File |
+            Where-Object { $_.Extension -in @('.cmd', '.vbs') })
+        $launchers.Count | Should -BeGreaterThan 0
+        $powerShellLaunchers = @($launchers | Where-Object {
+            (Get-Content -LiteralPath $_.FullName -Raw) -match '(?i)\b(?:pwsh|powershell)(?:\.exe)?\b'
+        })
+        $powerShellLaunchers.Count | Should -BeGreaterThan 0
+        foreach ($launcher in $powerShellLaunchers) {
+            $content = Get-Content -LiteralPath $launcher.FullName -Raw
+            $content | Should -Match '(?i)System32\\conhost\.exe' -Because ('{0} must start PowerShell through conhost' -f $launcher.Name)
+            $content | Should -Match '--headless' -Because ('{0} must not open a console window' -f $launcher.Name)
+            $content | Should -Match '-NonInteractive' -Because ('{0} must not wait for console input' -f $launcher.Name)
+            $content | Should -Not -Match '(?i)-WindowStyle\s+Hidden' -Because ('{0} must rely on headless conhost instead of a flashing hidden window' -f $launcher.Name)
+        }
+    }
 }
 
 Describe 'Module manifest and deployment contract' {
@@ -155,7 +172,7 @@ Describe 'Runtime outputs and local credentials' {
     }
 
     It 'ignores local configuration and generated dependency/test output paths' {
-        foreach ($relativePath in @('credentials.local.txt', 'config/local.psd1', 'config/example.local.psd1', 'out/dependencies/example.psd1', 'out/test-results/pwsh/tests.nunit.xml', 'logs/run.log', 'backups/example.bak', 'cache/example.tmp')) {
+        foreach ($relativePath in @('credentials.local.txt', 'config/local.psd1', 'config/example.local.psd1', 'out/dependencies/example.psd1', 'out/test-results/pwsh/tests.nunit.xml', 'logs/run.log', 'backups/example.bak', 'cache/example.tmp', '20261107-check1-summary.json')) {
             & git -C $repositoryRoot check-ignore --no-index -q -- $relativePath
             $LASTEXITCODE | Should -Be 0 -Because ('{0} must be ignored' -f $relativePath)
         }

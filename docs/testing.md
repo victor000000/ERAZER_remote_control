@@ -41,10 +41,10 @@ is offline and fails clearly if the pinned dependencies are absent.
 - Operational script tests mock process, HTTP and task operations. They check
   `-WhatIf`, host checks, explicit task replacement, GUI-conflict refusal and
   disabled/inaccessible task handling without changing real settings.
-- Repository checks validate exports, compatibility shims, deployment sources,
-  ignored runtime data and high-confidence credential patterns. The credential
-  scanner reports file/line locations only, not values. This is not a substitute
-  for reviewing all content before publishing.
+- Repository checks validate exports, compatibility shims, headless launchers,
+  deployment sources, ignored runtime data and high-confidence credential
+  patterns. The credential scanner reports file/line locations only, not values.
+  This is not a substitute for reviewing all content before publishing.
 - Module command coverage must be **at least 90%**. Coverage of mocked command
   paths is not evidence that the corresponding Windows/native operation works.
 
