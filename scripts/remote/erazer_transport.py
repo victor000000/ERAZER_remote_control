@@ -36,7 +36,8 @@ def resolve():
     if verify(PRIMARY):
         return PRIMARY
     windows_path = 'C:' + str(ROOT).split('/mnt/c', 1)[1].replace('/', '\\')
-    reply = subprocess.run([POWERSHELL, '-NoProfile', '-NonInteractive',
+    reply = subprocess.run(['/mnt/c/Windows/System32/conhost.exe', '--headless',
+                            POWERSHELL, '-NoProfile', '-NonInteractive',
                             '-ExecutionPolicy', 'Bypass', '-File',
                             windows_path + '\\Connect-ERAZER.ps1', '-ResolveOnly'],
                            capture_output=True, timeout=110)

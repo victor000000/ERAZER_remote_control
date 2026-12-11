@@ -1,3 +1,3 @@
 @echo off
-pwsh.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start-SQX145-Project.ps1" %*
+"%SystemRoot%\System32\conhost.exe" --headless pwsh.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "%~dp0Start-SQX145-Project.ps1" %*
 exit /b %errorlevel%

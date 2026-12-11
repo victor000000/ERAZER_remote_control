@@ -27,7 +27,8 @@ def read_native(name):
               "finally{$s.Dispose();$r.Dispose()}")
     encoded = base64.b64encode(script.encode('utf-16le')).decode('ascii')
     reply = subprocess.run(
-        ['/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe',
+        ['/mnt/c/Windows/System32/conhost.exe', '--headless',
+         '/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe',
          '-NoProfile', '-NonInteractive', '-EncodedCommand', encoded],
         capture_output=True, timeout=9, check=True)
     return json.loads(base64.b64decode(reply.stdout.strip(), validate=True))
