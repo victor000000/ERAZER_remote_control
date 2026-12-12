@@ -27,7 +27,7 @@
         Mt5Directory = 'C:\MetaTrader 5 IC Markets Global'
     }
     Controller = @{
-        ExpectedTasks = @('MihomoSplitter', 'OMRGatewayBoot', 'NetDashCollector', 'NetDashServer')
+        ExpectedTasks = @('MihomoSplitter', 'NetDashCollector', 'NetDashServer')
         MihomoRegistrar = 'C:\Users\victo\mihomo\src\setup\Register-AllTasks.ps1'
     }
 }

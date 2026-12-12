@@ -24,7 +24,9 @@ function Test-PeerPort([System.Net.IPAddress]$Address) {
 }
 function Update-PeerHosts([System.Net.IPAddress]$Address) {
     $hosts = Join-Path $env:windir 'System32\drivers\etc\hosts'
-    $oldAddresses = @([Net.Dns]::GetHostAddresses($PeerName).IPAddressToString)
+    # An unresolvable name is the first-install case: there is no entry yet to compare.
+    try { $oldAddresses = @([Net.Dns]::GetHostAddresses($PeerName).IPAddressToString) }
+    catch [Net.Sockets.SocketException] { $oldAddresses = @() }
     if ($oldAddresses.Count -eq 1 -and $oldAddresses[0] -eq $Address.ToString()) { return }
     $backup = Join-Path $root ('hosts-before-' + (Get-Date -Format yyyyMMdd-HHmmss) + '.bak')
     Copy-Item $hosts $backup

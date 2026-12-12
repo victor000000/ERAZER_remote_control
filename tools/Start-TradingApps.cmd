@@ -1,3 +1,3 @@
 @echo off
-pwsh.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start-TradingApps.ps1" %*
+pwsh.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "%~dp0Start-TradingApps.ps1" %*
 exit /b %errorlevel%
