@@ -61,7 +61,7 @@ Describe 'Operational entry-point safety' {
     It 'returns an already healthy task set without invoking a registrar' {
         Mock Get-ToolkitTask { [pscustomobject]@{ QueryState='Present'; RunState='Ready'; Enabled=$true } }
         $result = @(& $restoreScript -WhatIf)
-        $result.Count | Should -Be 4
+        $result.Count | Should -Be 3
         @($result | Where-Object { $_.QueryState -ne 'Present' }).Count | Should -Be 0
     }
 

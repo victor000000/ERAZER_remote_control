@@ -48,7 +48,7 @@ Selected API-origin/project syntax is checked, not full host readiness.
 | `Proxy.FailureThreshold` | `3`; consecutive failed probes for the same endpoint before Disable |
 | `Proxy.UnknownThreshold` | `3`; missing-observation threshold; policy functions accept thresholds 1–99 |
 | `Proxy.Mt5Directory` | Selected MT5 installation; only used for explicit MT5 proxy update |
-| `Controller.ExpectedTasks` | Source autostart expectations; currently contains legacy OMR task names and requires reconciliation with the Mihomo owner before restoration |
+| `Controller.ExpectedTasks` | Source autostart expectations; obsolete OMR and AliyunTunnel names are excluded; reconcile any additional task with the Mihomo owner before restoration |
 | `Controller.MihomoRegistrar` | Controller-local registrar path; not downloaded or deployed by this project |
 
 The loader only checks positive thresholds; the policy's stricter bounds may

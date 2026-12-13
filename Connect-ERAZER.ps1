@@ -63,7 +63,8 @@ function Test-ERAZER([string]$ip) {
         # Explicit redirection also works when PowerShell was launched by WSL.
         $start=[Diagnostics.ProcessStartInfo]::new()
         $start.FileName=$ssh
-        $start.Arguments="-o BatchMode=yes -o ConnectTimeout=5 -o HostName=$ip -o HostKeyAlias=100.105.143.1 -o StrictHostKeyChecking=yes erazer-ts hostname"
+        # Same key, known_hosts and user as Invoke-Remote; no dependency on ~/.ssh/config aliases.
+        $start.Arguments="-i `"$key`" -o BatchMode=yes -o ConnectTimeout=5 -o HostKeyAlias=100.105.143.1 -o StrictHostKeyChecking=yes -o `"UserKnownHostsFile=$knownHosts`" $user@$ip hostname"
         $start.UseShellExecute=$false; $start.CreateNoWindow=$true
         $start.RedirectStandardOutput=$true; $start.RedirectStandardError=$true
         $process=[Diagnostics.Process]::Start($start)
@@ -136,7 +137,11 @@ function Repair-ConflictingControllerLease([string]$candidate) {
         if($status -notmatch '(?m)^\s*SSID\s*:\s*MiFi-1A8F\s*$'){throw 'Controller joined a different network; do not release its lease'}
         Run-LocalNetworkCommand (Join-Path $env:WINDIR 'System32\ipconfig.exe') '/release WLAN'|Out-Null
     } catch { Write-Verbose $_.Exception.Message }
-    finally { Run-LocalNetworkCommand $netsh 'wlan disconnect interface=WLAN'|Out-Null }
+    finally {
+        # A failed disconnect must not abort discovery; the port scan remains the fallback.
+        try { Run-LocalNetworkCommand $netsh 'wlan disconnect interface=WLAN'|Out-Null }
+        catch { Write-Verbose "Controller Wi-Fi disconnect failed: $($_.Exception.Message)" }
+    }
     $remains=@(Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue|Where-Object IPAddress -eq $candidate)
     return $remains.Count -eq 0
 }
