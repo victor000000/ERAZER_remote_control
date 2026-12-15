@@ -18,6 +18,7 @@ All recorded times are Asia/Shanghai unless explicitly stated otherwise.
 | [Strategy preservation](s001-preservation.md) | Receipt chain, SHA256 verification, historical6610 repair and rollback |
 | [S001 operations](s001-operations.md) | Preserving launcher, bank routing, archive gates, recovery |
 | [SQX monitoring](sqx-monitoring.md) | Live checks, historical-data log parsing, snapshots, ETA/report rules |
+| [A1 duplicate-job freeze](s001-a1-duplicate-job.md) | Cause, prevention and recovery of rolling batches stuck one A1 result short |
 | [Mouse Without Borders](mouse-without-borders.md) | Installed reconnect tasks, known-address fallback, rollback |
 | [SQX asset migration](sqx-asset-migration.md) | 144 audit provenance, reusable scanner, migration limits |
 | [Safe operations](safe-operations.md) | Rules shared by mutating operations |

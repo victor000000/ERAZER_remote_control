@@ -14,6 +14,7 @@ No troubleshooting command here authorizes a restart or destructive cleanup.
 | Registered task action mismatch | Compare executable, exact arguments/config and working directory | Preserve dedicated S001 action; do not “fix” it with generic registration |
 | Generic start blocked by GUI process | Confirm which engine owns the live project and saved state | Follow preserving/GUI workflow; no force-kill |
 | Project stop or exit times out | Inspect native project/engine state and logs once connectivity returns | Request may have executed; no blind replay or force-stop |
+| A1 retest stops one result short with `already in queue` | Match the log and unchanged count to the [A1 duplicate-job freeze](s001-a1-duplicate-job.md) | Preserve completed results; stopping the engine needs approval for that batch |
 | Proxy stays Hold | Inspect SSID, route, endpoint, failure/unknown counters and probe outcome | DryRun simulation tests policy, not real connectivity; target-side vendor checks are separate |
 | MT5 update refused | Confirm running terminal and conflicting UpdateMT5/SkipMT5 flags | Do not restart a terminal as a proxy side effect |
 | Archive comparison fails | Check expected transformed archive and complete entry-byte mismatch report | Source/output remain separate; preserve existing output and inspect offline |
