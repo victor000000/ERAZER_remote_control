@@ -59,12 +59,19 @@ def check_document(root, relative):
     text = re.sub(r'`[^`\n]*`', 'code', text)
     for match in re.finditer(r'!?\[[^]\n]+\]\((<[^>]+>|[^)\s]+)(?:\s+"[^"]*")?\)', text):
         value = match[1].strip('<>')
-        link = urlsplit(value)
+        try:
+            link = urlsplit(value)
+        except ValueError:
+            errors.append(f'{relative}: malformed link')
+            continue
         if link.scheme or link.netloc:
             if link.scheme.lower() in {'file', 'javascript', 'data'}:
                 errors.append(f'{relative}: nonportable/unsafe link scheme')
             continue
         path = unquote(link.path)
+        if path.startswith(('/', '\\')) or '\x00' in path:
+            errors.append(f'{relative}: invalid repository path')
+            continue
         target = (source.parent / path).resolve() if path else source.resolve()
         try:
             target.relative_to(root)

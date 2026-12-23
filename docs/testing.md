@@ -8,7 +8,7 @@ required for development, tests or CI. Run from the repository root on Windows:
 
 ```powershell
 python .\build\check_docs.py
-python -m unittest discover -s tests -p test_documentation.py
+python -m unittest discover -s tests -p 'test_*.py' -v
 pwsh -NoProfile -File .\build\Check-DocumentationCommands.ps1
 pwsh -NoProfile -File .\build\Install-TestDependencies.ps1
 pwsh -NoProfile -File .\build\Invoke-Checks.ps1
@@ -53,7 +53,10 @@ NUnit, JaCoCo coverage and parse/lint diagnostics are written separately under
 
 ## CI boundary
 
-[The workflow](../.github/workflows/ci.yml) runs a Windows matrix with PowerShell
+[The workflow](../.github/workflows/ci.yml) runs on pushes, pull requests and manual dispatch.
+A Linux job compiles Python and checks links on a case-sensitive filesystem.
+If a link passes on Windows alone, compare its spelling with `git ls-files`.
+Two Windows jobs run the PowerShell checks with PowerShell
 7 and Windows PowerShell 5.1, read-only repository permissions, timeouts and
 artifact retention. It needs no production credentials, installed SQX, SSH,
 RustDesk session, elevated token or ERAZER connection. It never executes the
@@ -118,6 +121,6 @@ CLI annotations check named parameters, not all values, defaults or shell
 quoting. Source review remains required. See the [audit](documentation-audit.md)
 for the exact inventory and limitations.
 
-The package version remains 1.0.1 for this docs-only revision. Release records
+The manifest remains at 1.0.1. Release records
 are historical results, not evergreen test-count promises; inspect the exact
 current CI run and artifacts for acceptance at a published commit.

@@ -43,3 +43,16 @@ that a quiet stream means completion. Preserve names as well as counts. The
 The project does not calculate strategy validity, investment returns or live
 trading acceptance. Provider reachability, data coverage, vendor entitlement and
 research/economic acceptance each need their own evidence and owner.
+
+## SQX readiness timeout
+
+A scheduled start can succeed before the status endpoint answers. Preserve
+the existing task and inspect its state, the owning process and the latest
+available log before considering another start. If access fails, leave the
+state unknown. Never start another engine to diagnose a timeout.
+
+For a CLI status reply, look for the project header and a complete
+`Strategies generated` line. Zero is valid. Commas must group three digits.
+A fraction, broken line or trailing text fails the count check. Use the
+[offline example](../README.md#first-check-without-a-target) to distinguish a
+format problem from a transport problem. Keep raw replies private.

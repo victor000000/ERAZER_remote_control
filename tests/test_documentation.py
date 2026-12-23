@@ -38,6 +38,17 @@ class DocumentationChecks(unittest.TestCase):
     def test_code_examples_and_external_links_are_not_fetched(self):
         self.assertEqual([], self.check('```md\n[Example](missing.md)\n```\n[External](https://invalid.example/#anything)'))
 
+    def test_malformed_link_does_not_hide_later_errors(self):
+        errors = self.check('[Bad](https://[broken) [Missing](absent.md)')
+        self.assertEqual(2, len(errors))
+        self.assertIn('malformed link', errors[0])
+        self.assertIn('missing target', errors[1])
+
+    def test_encoded_absolute_and_null_paths(self):
+        for path in ('%2Froot.md', '%5C%5Cshare%5Cfile.md', 'bad%00.md'):
+            with self.subTest(path=path):
+                self.assertIn('invalid repository path', self.check(f'[Bad]({path})')[0])
+
     def test_unsafe_scheme(self):
         self.assertIn('unsafe link scheme', self.check('[Local](file:///private.md)')[0])
 

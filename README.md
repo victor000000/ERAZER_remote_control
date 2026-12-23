@@ -54,19 +54,38 @@ Set-Location ERAZER_remote_control
 A source clone does not install SQX, RustDesk, MWB, SSH identities or tasks. Use
 the offline configuration-load example below before preparing private access.
 
-## First read-only check
+## First check without a target
 
-From the Windows controller, with the existing SSH identity configured:
+In PowerShell at the clone root, load the defaults and parse a synthetic
+StrategyQuant X (SQX) reply. This reads local files only.
 
 ```powershell
-ssh erazer-hotspot hostname
+$config = .\scripts\Initialize-Toolkit.ps1
+$config.SchemaVersion
+$reply = "Status of project Example`nStrategies generated 4,567"
+(ConvertFrom-SqxStatus -Content $reply).Generated
+Test-SqxResponse -Content "$reply unfinished" -Kind Status
 ```
 
-A fresh checkout does not include private SSH keys, host overlays or ignored
-monitoring helpers. For an offline first step, use the configuration-load example
-below. For actual remote access follow the [connection runbook](docs/gateway-compatibility.md).
-SQX status commands run on the SQX host; loopback on the controller is not the
-target. CLI and authenticated GUI monitoring are separate interfaces.
+Expect schema `1`, count `4567` and `False`. The last line simulates a partial
+reply. A numeric prefix alone cannot establish readiness. If the module fails
+to load, check the working directory and [configuration](docs/configuration.md).
+For the full suite, follow [Testing and CI](docs/testing.md#reproduce-the-checks).
+
+For a local override, copy [the example](config/local.example.psd1) to
+`config/local.psd1` only if that file does not already exist. Review each
+value privately, then load it explicitly from the same directory.
+
+```powershell
+$config = .\scripts\Initialize-Toolkit.ps1 -LocalConfigPath .\config\local.psd1
+$config.SchemaVersion
+```
+
+A clone contains no private SSH identity or current machine state. Follow the
+[connection runbook](docs/gateway-compatibility.md) before any remote work.
+SQX loopback status belongs to the SQX host. A local parse cannot confirm
+that an engine is running. If startup times out, follow
+[timeout recovery](docs/troubleshooting.md#sqx-readiness-timeout).
 
 ## Configuration and deployment
 
